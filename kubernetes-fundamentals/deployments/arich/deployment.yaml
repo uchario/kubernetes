@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: arich
+  name: arich
+  namespace: arich
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: arich
+  template:
+    metadata:
+      labels:
+        app: arich
+    spec:
+      containers:
+        - image: ghcr.io/mealie-recipes/mealie:v1.2.0
+          name: mealie
+          ports:
+            - containerPort: 9000
